@@ -71,3 +71,12 @@ def test_old_header_is_migrated(tmp_path, monkeypatch):
     assert list(rows[0]) == c.FIELDS
     assert rows[0]["travel_min"] == "30" and rows[0]["route_rank"] == "0"
     assert rows[1]["travel_min"] == "45.0"
+
+
+def test_describe_error_includes_http_body():
+    import io
+    import urllib.error
+
+    err = urllib.error.HTTPError("https://x", 401, "Unauthorized", {}, io.BytesIO(b"<h1>Developer\n Inactive</h1>"))
+    assert c._describe_error(err) == "HTTP Error 401: Unauthorized - <h1>Developer Inactive</h1>"
+    assert c._describe_error(ValueError("boom")) == "boom"

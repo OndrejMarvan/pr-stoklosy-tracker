@@ -93,6 +93,18 @@ def _get_json(url: str, retries: int = 3) -> dict:
     raise RuntimeError(f"request failed after {retries} tries: {last_err}")
 
 
+def _describe_error(err: Exception) -> str:
+    """Error text plus the start of an HTTP error body (TomTom explains 401/403 there)."""
+    if isinstance(err, urllib.error.HTTPError):
+        try:
+            body = err.read().decode("utf-8", "replace").strip()
+        except Exception:
+            body = ""
+        if body:
+            return f"{err} - {' '.join(body.split())[:300]}"
+    return str(err)
+
+
 def fetch_routes(origin: str, destination: str, key: str) -> dict:
     base = {
         "key": key,
@@ -223,7 +235,7 @@ def main() -> int:
         weather = fetch_weather(*_midpoint(home, pr))
     except Exception as err:  # weather is a bonus; never lose a traffic sample over it
         weather = {}
-        errors.append(f"weather: {err}")
+        errors.append(f"weather: {_describe_error(err)}")
 
     rows = []
     for direction, (a, b) in {"to_pr": (home, pr), "to_home": (pr, home)}.items():
@@ -232,7 +244,7 @@ def main() -> int:
             for rank, route in enumerate(data["routes"]):
                 rows.append(route_to_row(route, rank, direction, now_utc, weather))
         except Exception as err:  # keep the other direction even if one fails
-            errors.append(f"{direction}: {err}")
+            errors.append(f"{direction}: {_describe_error(err)}")
 
     if rows:
         path = append_rows(rows, now_utc)
