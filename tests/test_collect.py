@@ -80,3 +80,28 @@ def test_describe_error_includes_http_body():
     err = urllib.error.HTTPError("https://x", 401, "Unauthorized", {}, io.BytesIO(b"<h1>Developer\n Inactive</h1>"))
     assert c._describe_error(err) == "HTTP Error 401: Unauthorized - <h1>Developer Inactive</h1>"
     assert c._describe_error(ValueError("boom")) == "boom"
+
+
+def test_get_json_waits_longer_on_rate_limit(monkeypatch):
+    import io
+    import urllib.error
+
+    calls, waits = [], []
+
+    class Resp(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    def fake_urlopen(url, timeout):
+        calls.append(url)
+        if len(calls) == 1:
+            raise urllib.error.HTTPError(url, 429, "Too Many Requests", {}, io.BytesIO(b"slow down"))
+        return Resp(b'{"ok": 1}')
+
+    monkeypatch.setattr(c.urllib.request, "urlopen", fake_urlopen)
+    monkeypatch.setattr(c.time, "sleep", waits.append)
+    assert c._get_json("https://x") == {"ok": 1}
+    assert waits == [10]

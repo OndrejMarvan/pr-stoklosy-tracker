@@ -89,8 +89,20 @@ def _get_json(url: str, retries: int = 3) -> dict:
             last_err = err
         except (urllib.error.URLError, TimeoutError) as err:
             last_err = err
-        time.sleep(2 * (attempt + 1))
-    raise RuntimeError(f"request failed after {retries} tries: {last_err}")
+        if attempt < retries - 1:
+            time.sleep(_retry_wait(last_err, attempt))
+    raise RuntimeError(f"request failed after {retries} tries: {_describe_error(last_err)}")
+
+
+def _retry_wait(err: Exception, attempt: int) -> float:
+    """Seconds to wait before the next try. Rate limits (429) get a longer pause:
+    GitHub runners share IPs, so free APIs like Open-Meteo often throttle them."""
+    if isinstance(err, urllib.error.HTTPError) and err.code == 429:
+        try:
+            return min(float(err.headers.get("Retry-After", "")), 30)
+        except (TypeError, ValueError):
+            return 10 * (attempt + 1)
+    return 2 * (attempt + 1)
 
 
 def _describe_error(err: Exception) -> str:
@@ -132,7 +144,7 @@ def fetch_weather(lat: float, lon: float) -> dict:
         "current": ",".join(WEATHER_VARS),
         "timezone": "Europe/Warsaw",
     }
-    data = _get_json(WEATHER_URL + "?" + urllib.parse.urlencode(params))
+    data = _get_json(WEATHER_URL + "?" + urllib.parse.urlencode(params), retries=4)
     current = data.get("current", {})
     return {col: current.get(var, "") for var, col in WEATHER_VARS.items()}
 
