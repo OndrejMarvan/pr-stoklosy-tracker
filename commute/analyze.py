@@ -160,7 +160,8 @@ def profile(st: pd.DataFrame, df: pd.DataFrame, direction: str, theme: str = "vi
 
     # typical band across all workdays (p25-p75)
     wd = df[(df["direction"] == direction) & df["weekday"].isin(WORKDAYS) & ~df["is_off_day"]]
-    band = wd.groupby("slot")["travel_min"].quantile([0.25, 0.75]).unstack().reindex(slots)
+    band = (wd.groupby("slot")["travel_min"].quantile([0.25, 0.75]).unstack()
+            .reindex(index=slots, columns=[0.25, 0.75]))  # no workday data yet -> empty band
     ax.fill_between(x, band[0.25], band[0.75], color="#e7e7e7", linewidth=0,
                     label="Mon-Fri middle 50%")
 
@@ -239,7 +240,10 @@ def rain_effect(main: pd.DataFrame, direction: str) -> dict | None:
     cfg = DIRECTIONS[direction]
     d = main[(main["direction"] == direction) & main["weekday"].isin(WORKDAYS)
              & ~main["is_off_day"] & main["slot"].isin(_slots(cfg["window"]))]
-    peak = d.groupby("slot")["travel_min"].median().rolling(6, center=True).mean().idxmax()
+    rolling = d.groupby("slot")["travel_min"].median().rolling(6, center=True).mean().dropna()
+    if rolling.empty:  # under an hour of Mon-Fri slots so far
+        return None
+    peak = rolling.idxmax()
     centre = pd.Timestamp(f"2000-01-01 {peak}")
     window = (centre - pd.Timedelta(minutes=30), centre + pd.Timedelta(minutes=20))
     peak_slots = [t.strftime("%H:%M") for t in pd.date_range(*window, freq="10min")]
