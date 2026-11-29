@@ -29,3 +29,9 @@ timestamp_utc,timestamp_local,date,weekday,slot,direction,route_rank,route_label
 2026-11-29T03:30:54Z,2026-11-29 04:30:54,2026-11-29,Sun,04:30,to_home,0,Wirażowa + Poleczki,Wirażowa|Poleczki|Długa|Droga Hrabska,14.03,14.7,14.77,14.03,0.0,10.74,-4.9,0.0,0.0,0.0,0,0,11.5
 2026-11-29T03:30:54Z,2026-11-29 04:30:54,2026-11-29,Sun,04:30,to_home,1,Starzyńskiego + Indiry Gandhi,Starzyńskiego|Indiry Gandhi|Miklaszewskiego|Droga Hrabska,14.83,15.22,15.3,14.83,0.0,12.05,-4.9,0.0,0.0,0.0,0,0,11.5
 2026-11-29T03:30:54Z,2026-11-29 04:30:54,2026-11-29,Sun,04:30,to_home,2,Baletowa + 79,Baletowa|79|Długa|Jana Ciszewskiego,14.75,15.47,15.58,14.75,0.0,11.17,-4.9,0.0,0.0,0.0,0,0,11.5
+2026-11-29T12:31:33Z,2026-11-29 13:31:33,2026-11-29,Sun,13:30,to_pr,0,S2 + S7,S2|S7|Długa|Starzyńskiego,16.55,16.33,16.87,16.55,0.0,13.78,-1.8,0.0,0.0,0.0,0,0,16.2
+2026-11-29T12:31:33Z,2026-11-29 13:31:33,2026-11-29,Sun,13:30,to_pr,1,Kinetyczna + Poleczki,Kinetyczna|Poleczki|Długa|Droga Hrabska,16.38,15.93,16.65,16.38,0.0,11.12,-1.8,0.0,0.0,0.0,0,0,16.2
+2026-11-29T12:31:33Z,2026-11-29 13:31:33,2026-11-29,Sun,13:30,to_pr,2,Warszawska + 79,Warszawska|79|Wilhelma Konrada Roentgena|Jaworowska,18.85,17.52,19.1,18.85,0.0,11.52,-1.8,0.0,0.0,0.0,0,0,16.2
+2026-11-29T12:31:33Z,2026-11-29 13:31:33,2026-11-29,Sun,13:30,to_home,0,Wirażowa + Poleczki,Wirażowa|Poleczki|Długa|Droga Hrabska,14.88,14.7,15.13,14.88,0.0,10.74,-1.8,0.0,0.0,0.0,0,0,16.2
+2026-11-29T12:31:33Z,2026-11-29 13:31:33,2026-11-29,Sun,13:30,to_home,1,Starzyńskiego + Indiry Gandhi,Starzyńskiego|Indiry Gandhi|Miklaszewskiego|Droga Hrabska,15.28,15.18,15.5,15.28,0.0,12.05,-1.8,0.0,0.0,0.0,0,0,16.2
+2026-11-29T12:31:33Z,2026-11-29 13:31:33,2026-11-29,Sun,13:30,to_home,2,Baletowa + 79,Baletowa|79|Długa|Jana Ciszewskiego,16.4,15.45,16.67,16.4,0.0,11.17,-1.8,0.0,0.0,0.0,0,0,16.2
