@@ -1,0 +1,7 @@
+timestamp_utc,timestamp_local,date,weekday,slot,direction,route_rank,route_label,route_roads,travel_min,no_traffic_min,historic_min,live_min,delay_min,length_km,temp_c,precip_mm,rain_mm,snow_cm,weather_code,cloud_pct,wind_kmh
+2026-12-01T01:41:32Z,2026-12-01 02:41:32,2026-12-01,Tue,02:40,to_pr,0,79 + Warszawska,79|Warszawska|Długa|Droga Hrabska,15.57,16.92,16.92,15.57,0.0,12.14,-6.5,0.0,0.0,0.0,1,26,8.3
+2026-12-01T01:41:32Z,2026-12-01 02:41:32,2026-12-01,Tue,02:40,to_pr,1,S2 + S7,S2|S7|Miklaszewskiego|Indiry Gandhi,15.02,15.98,15.98,15.02,0.0,12.4,-6.5,0.0,0.0,0.0,1,26,8.3
+2026-12-01T01:41:32Z,2026-12-01 02:41:32,2026-12-01,Tue,02:40,to_pr,2,Kinetyczna + Poleczki,Kinetyczna|Poleczki|Długa|Droga Hrabska,14.78,15.97,15.97,14.78,0.0,11.08,-6.5,0.0,0.0,0.0,1,26,8.3
+2026-12-01T01:41:32Z,2026-12-01 02:41:32,2026-12-01,Tue,02:40,to_home,0,Wirażowa + Poleczki,Wirażowa|Poleczki|Długa|Droga Hrabska,13.6,14.7,14.7,13.6,0.0,10.74,-6.5,0.0,0.0,0.0,1,26,8.3
+2026-12-01T01:41:32Z,2026-12-01 02:41:32,2026-12-01,Tue,02:40,to_home,1,Starzyńskiego + Indiry Gandhi,Starzyńskiego|Indiry Gandhi|Miklaszewskiego|Droga Hrabska,14.53,15.22,15.22,14.53,0.0,12.05,-6.5,0.0,0.0,0.0,1,26,8.3
+2026-12-01T01:41:32Z,2026-12-01 02:41:32,2026-12-01,Tue,02:40,to_home,2,Baletowa + 79,Baletowa|79|Długa|Jana Ciszewskiego,14.25,15.47,15.47,14.25,0.0,11.17,-6.5,0.0,0.0,0.0,1,26,8.3
