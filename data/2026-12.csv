@@ -23,3 +23,9 @@ timestamp_utc,timestamp_local,date,weekday,slot,direction,route_rank,route_label
 2026-12-03T17:13:55Z,2026-12-03 18:13:55,2026-12-03,Thu,18:10,to_home,0,Wirażowa + Poleczki,Wirażowa|Poleczki|Długa|Droga Hrabska,17.85,14.7,17.1,17.85,0.0,10.74,0.9,0.0,0.0,0.0,3,100,11.2
 2026-12-03T17:13:55Z,2026-12-03 18:13:55,2026-12-03,Thu,18:10,to_home,1,Starzyńskiego + Indiry Gandhi,Starzyńskiego|Indiry Gandhi|Miklaszewskiego|Droga Hrabska,17.55,15.12,16.8,17.55,0.0,12.05,0.9,0.0,0.0,0.0,3,100,11.2
 2026-12-03T17:13:55Z,2026-12-03 18:13:55,2026-12-03,Thu,18:10,to_home,2,Baletowa + 79,Baletowa|79|Jana Ciszewskiego|Narożna,22.03,16.53,21.75,22.03,0.0,11.3,0.9,0.0,0.0,0.0,3,100,11.2
+2026-12-04T09:11:37Z,2026-12-04 10:11:37,2026-12-04,Fri,10:10,to_pr,0,S2 + S7,S2|S7|Miklaszewskiego|Indiry Gandhi,17.07,15.93,16.87,17.07,0.0,12.4,0.2,0.0,0.0,0.0,3,100,13.0
+2026-12-04T09:11:37Z,2026-12-04 10:11:37,2026-12-04,Fri,10:10,to_pr,1,Kinetyczna + Poleczki,Kinetyczna|Poleczki|Długa|Droga Hrabska,18.2,15.92,18.0,18.2,0.0,11.08,0.2,0.0,0.0,0.0,3,100,13.0
+2026-12-04T09:11:37Z,2026-12-04 10:11:37,2026-12-04,Fri,10:10,to_pr,2,S2 + Aleja Krakowska,S2|Aleja Krakowska|Indiry Gandhi|Aleja Hrabska,20.22,18.0,20.23,20.22,0.0,16.36,0.2,0.0,0.0,0.0,3,100,13.0
+2026-12-04T09:11:37Z,2026-12-04 10:11:37,2026-12-04,Fri,10:10,to_home,0,Wirażowa + Poleczki,Wirażowa|Poleczki|Długa|Droga Hrabska,16.37,14.7,16.2,16.37,0.0,10.74,0.2,0.0,0.0,0.0,3,100,13.0
+2026-12-04T09:11:37Z,2026-12-04 10:11:37,2026-12-04,Fri,10:10,to_home,1,Starzyńskiego + Indiry Gandhi,Starzyńskiego|Indiry Gandhi|Miklaszewskiego|Droga Hrabska,16.05,15.13,15.97,16.05,0.0,12.05,0.2,0.0,0.0,0.0,3,100,13.0
+2026-12-04T09:11:37Z,2026-12-04 10:11:37,2026-12-04,Fri,10:10,to_home,2,Baletowa + 79,Baletowa|79|Jana Ciszewskiego|Narożna,19.85,16.55,19.6,19.85,0.0,11.3,0.2,0.0,0.0,0.0,3,100,13.0
